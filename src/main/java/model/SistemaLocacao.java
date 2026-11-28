@@ -42,4 +42,16 @@ public class SistemaLocacao {
     public List<Veiculo> listarVeiculos() {
         return new ArrayList<>(veiculos);
     }
+    public List<Veiculo> listarVeiculosDisponiveis() {
+
+        List<Veiculo> disponiveis = new ArrayList<>();
+
+        for (Veiculo veiculo : veiculos) {
+            if (veiculo.isDisponivel()) {
+                disponiveis.add(veiculo);
+            }
+        }
+
+        return disponiveis;
+    }
 }

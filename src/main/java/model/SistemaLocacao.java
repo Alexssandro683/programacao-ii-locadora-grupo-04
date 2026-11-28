@@ -39,4 +39,7 @@ public class SistemaLocacao {
 
         return null;
     }
+    public List<Veiculo> listarVeiculos() {
+        return new ArrayList<>(veiculos);
+    }
 }

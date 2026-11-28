@@ -31,3 +31,5 @@ secrets.properties
 *.log
 *.tmp
 *.bak
+
+config.properties

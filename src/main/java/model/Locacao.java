@@ -27,6 +27,27 @@ public class Locacao {
         this.valorTotal = veiculo.calcularValorLocacao(diasContratados);
         this.ativa = true;
     }
+    public Locacao (long id, Cliente cliente, Veiculo veiculo, int diasContratados, double valorTotal, boolean ativa){
+        if(cliente == null){
+            throw new RegraNegocioException("Ter cliente é obrigatório.");
+        }
+        if (veiculo == null){
+            throw new RegraNegocioException("Ter veículo é obrigatório.");
+        }
+        if(diasContratados <= 0){
+            throw new RegraNegocioException("Quantidade de dias deve ser maior que zero.");
+        }
+        if(!Double.isFinite(valorTotal) || valorTotal <= 0){
+            throw new RegraNegocioException("O valor total deve ser positivo e finito.");
+        }
+        atribuirId(id);
+        this.cliente = cliente;
+        this.veiculo = veiculo;
+        this.diasContratados = diasContratados;
+        this.valorTotal = valorTotal;
+        this.ativa = ativa;
+
+    }
     public long getId(){
         return id;
     }
@@ -36,7 +57,6 @@ public class Locacao {
     public Cliente getCliente(){
         return cliente;
     }
-
     public Veiculo getVeiculo() {
         return veiculo;
     }   

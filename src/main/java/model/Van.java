@@ -1,6 +1,6 @@
 package model;
 
-public abstract class Van extends Veiculo {
+public class Van extends Veiculo {
 
     public Van(String placa, String modelo, double valorDiaria) {
         super(placa, modelo, valorDiaria);
@@ -9,5 +9,16 @@ public abstract class Van extends Veiculo {
     @Override
     public String getTipo() {
         return "VAN";
+    }
+
+    @Override
+    public double calcularValorLocacao(int dias) {
+        if (dias <= 0) {
+            throw new RegraNegocioException(
+                    "A quantidade de dias deve ser maior que zero."
+            );
+        }
+
+        return getValorDiaria() * dias + 60;
     }
 }

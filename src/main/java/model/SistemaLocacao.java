@@ -9,7 +9,7 @@ public class SistemaLocacao {
     private final VeiculoBanco veiculoBanco = new VeiculoBanco();
     private final LocacaoBanco locacaoBanco = new LocacaoBanco();
 
-    // Nicolas: cadastro de veículos
+    // Nicolas: operações de veículos
     public Veiculo cadastrarVeiculo(String tipo, String placa,
                                     String modelo, double diaria) {
         if (tipo == null || tipo.isBlank()) {
@@ -45,7 +45,6 @@ public class SistemaLocacao {
         return veiculo;
     }
 
-    // Nicolas: busca de veículos pela placa
     public Veiculo buscarVeiculoPorPlaca(String placa) {
         if (placa == null || placa.isBlank()) {
             throw new RegraNegocioException("Informe a placa.");
@@ -58,7 +57,6 @@ public class SistemaLocacao {
         return veiculoBanco.buscarPorPlaca(placaLimpa);
     }
 
-    // Nicolas: listagem de veículos
     public List<Veiculo> listarVeiculos() {
         return veiculoBanco.listarTodos();
     }

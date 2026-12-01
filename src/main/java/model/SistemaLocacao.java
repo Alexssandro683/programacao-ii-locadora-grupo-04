@@ -5,6 +5,10 @@ import java.util.List;
 public class SistemaLocacao {
     private List<Locacao> locacoes = new ArrayList<>();
 
+    private final ClienteBanco clienteBanco = new ClienteBanco();
+    private final VeiculoBanco veiculoBanco = new VeiculoBanco();
+    private final LocacaoBanco locacaoBanco = new LocacaoBanco();
+
 
     //Buscar locação por ID
     public Locacao buscarLocacaoPorId(long id) {

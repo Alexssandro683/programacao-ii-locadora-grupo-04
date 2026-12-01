@@ -1,4 +1,8 @@
+
 package model;
+
+import java.util.List;
+import java.util.Locale;
 
 public class SistemaLocacao {
 
@@ -6,5 +10,66 @@ public class SistemaLocacao {
     private final VeiculoBanco veiculoBanco = new VeiculoBanco();
     private final LocacaoBanco locacaoBanco = new LocacaoBanco();
 
+    // Cadastro de veículos
+    public Veiculo cadastrarVeiculo(String tipo, String placa,
+                                    String modelo, double diaria) {
 
+        if (tipo == null || tipo.isBlank()) {
+            throw new RegraNegocioException(
+                    "Informe o tipo de veículo."
+            );
+        }
+
+        Veiculo veiculo;
+
+        switch (tipo) {
+            case "CARRO":
+                veiculo = new Carro(placa, modelo, diaria);
+                break;
+
+            case "MOTO":
+                veiculo = new Moto(placa, modelo, diaria);
+                break;
+
+            case "VAN":
+                veiculo = new Van(placa, modelo, diaria);
+                break;
+
+            case "QUADRICICLO":
+                veiculo = new Quadriciclo(placa, modelo, diaria);
+                break;
+
+            default:
+                throw new RegraNegocioException(
+                        "Tipo de veículo inválido."
+                );
+        }
+
+        if (buscarVeiculoPorPlaca(veiculo.getPlaca()) != null) {
+            throw new RegraNegocioException(
+                    "Já existe um veículo cadastrado com essa placa."
+            );
+        }
+
+        veiculoBanco.salvar(veiculo);
+
+        return veiculo;
+    }
+
+    public Veiculo buscarVeiculoPorPlaca(String placa) {
+
+        if (placa == null || placa.isBlank()) {
+            throw new RegraNegocioException("Informe a placa.");
+        }
+
+        String placaLimpa = placa.trim()
+                .replace("-", "")
+                .toUpperCase(Locale.ROOT);
+
+        return veiculoBanco.buscarPorPlaca(placaLimpa);
+    }
+
+    public List<Veiculo> listarVeiculos() {
+        return veiculoBanco.listarTodos();
+    }
 }

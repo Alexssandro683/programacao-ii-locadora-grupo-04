@@ -3,7 +3,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SistemaLocacao {
-    private List<Locacao> locacoes = new ArrayList<>();
 
     private final ClienteBanco clienteBanco = new ClienteBanco();
     private final VeiculoBanco veiculoBanco = new VeiculoBanco();
@@ -12,7 +11,7 @@ public class SistemaLocacao {
 
     //Buscar locação por ID
     public Locacao buscarLocacaoPorId(long id) {
-        for (Locacao locacao : locacoes) {
+        for (Locacao locacao : listarLocacoes()) {
             if (locacao.getId() == id) {
                 return locacao;
             }
@@ -21,27 +20,32 @@ public class SistemaLocacao {
     }
 
     //Devolução do veículo
-    public void devolverVeiculo(long id) {
-        Locacao locacao = buscarLocacaoPorId(id);
+    public void devolverVeiculo(String placa) {
+        Veiculo veiculo = veiculoBanco.buscarPorPlaca(placa.trim().toUpperCase());
 
-        if (locacao == null) {
-            throw new RegraNegocioException("Esta locação não foi encontrada.");
+        if (veiculo == null) {
+            throw new RegraNegocioException("Veículo não encontrado.");
         }
 
-        locacao.encerrar();
-        locacao.getVeiculo().liberar();
+        Locacao locacao = locacaoBanco.buscarAtivaPorVeiculo(veiculo.getId());
+
+        if (locacao == null) {
+            throw new RegraNegocioException("Este veículo não possui uma locação ativa.");
+        }
+
+        locacaoBanco.encerrar(locacao);
     }
 
     //Listar todas as locações
     public List<Locacao> listarLocacoes() {
-        return new ArrayList<>(locacoes);
+        return locacaoBanco.listarTodas();
     }
 
     //Listar as locações ativas
     public List<Locacao> listarLocacoesAtivas() {
         List<Locacao> ativas = new ArrayList<>();
 
-        for (Locacao locacao : locacoes) {
+        for (Locacao locacao : listarLocacoes()) {
             if (locacao.isAtiva()) {
                 ativas.add(locacao);
             }
@@ -53,7 +57,7 @@ public class SistemaLocacao {
     public List<Locacao> listarLocacoesEncerradas() {
         List<Locacao> encerradas = new ArrayList<>();
 
-        for (Locacao locacao : locacoes) {
+        for (Locacao locacao : listarLocacoes()) {
             if (!locacao.isAtiva()) {
                 encerradas.add(locacao);
             }

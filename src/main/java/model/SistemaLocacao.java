@@ -44,7 +44,6 @@ public class SistemaLocacao {
         }
 
         veiculoBanco.salvar(veiculo);
-
         return veiculo;
     }
 
@@ -83,14 +82,10 @@ public class SistemaLocacao {
             throw new RegraNegocioException("Veículo não encontrado.");
         }
 
-        Locacao locacao = locacaoBanco.buscarAtivaPorVeiculo(
-                veiculo.getId()
-        );
+        Locacao locacao = locacaoBanco.buscarAtivaPorVeiculo(veiculo.getId());
 
         if (locacao == null) {
-            throw new RegraNegocioException(
-                    "Este veículo não possui uma locação ativa."
-            );
+            throw new RegraNegocioException("Este veículo não possui uma locação ativa.");
         }
 
         locacaoBanco.encerrar(locacao);

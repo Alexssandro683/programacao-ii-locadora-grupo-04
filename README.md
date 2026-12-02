@@ -60,7 +60,7 @@ Atualizar o status somente após implementar e verificar cada requisito.
 - [ x ] Herança entre tipos de veículos.
 - [ x ] Classe abstrata e método abstrato.
 - [ x ] Sobrescrita e polimorfismo em operação efetiva.
-- [ ] Interface Java declarada com `interface` e implementada com `implements`.
+- [ x ] Interface Java declarada com `interface` e implementada com `implements`.
 - [ x ] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
 
 ## 5. Funcionalidades bônus 

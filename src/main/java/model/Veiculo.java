@@ -16,6 +16,16 @@ public abstract class Veiculo implements Locavel {
             throw new RegraNegocioException("A placa é obrigatória.");
         }
 
+        String placaLimpa = placa.trim()
+                .replace("-", "")
+                .toUpperCase(Locale.ROOT);
+
+        if (!placaLimpa.matches("[A-Z]{3}[0-9][A-Z0-9][0-9]{2}")) {
+            throw new RegraNegocioException(
+                    "Placa inválida. Use ABC1234 ou ABC1D23."
+            );
+        }
+
         if (modelo == null || modelo.isBlank()) {
             throw new RegraNegocioException("O modelo é obrigatório.");
         }
@@ -24,7 +34,7 @@ public abstract class Veiculo implements Locavel {
             throw new RegraNegocioException("O valor da diária deve ser maior que zero.");
         }
 
-        this.placa = placa.trim().toUpperCase(Locale.ROOT);
+        this.placa = placaLimpa;
         this.modelo = modelo.trim();
         this.valorDiaria = valorDiaria;
         this.disponivel = true;

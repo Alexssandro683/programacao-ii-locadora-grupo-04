@@ -119,10 +119,7 @@ O IntelliJ pode usar o Maven integrado. Para executar comandos `mvn` no terminal
 1. Em um banco de teste, execute o script `database/estrutura.sql`.
 2. Copie `config.properties.example` para `config.properties`, mantendo ambos na raiz do projeto.
 3. Preencha `config.properties` com os dados de conexão:
-   - db.url=jdbc:postgresql://aws-0-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require
-   - db.user=postgres.ixdhswhyrolqyplnbjhp
-   - db.password=SUA_SENHA_DO_BANCO
-   
+   -
 **Passo 3:** Executar
 1 - No IntelliJ IDEA, abra src/main/java/application/Main.java e execute o método main.
 2 - Clique no ícone ▶ ao lado do método main e escolha **Run 'Main.main()'**.

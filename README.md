@@ -1,5 +1,4 @@
 # Sistema de Locação de Veículos
-
 **Universidade de Pernambuco — Campus Garanhuns**  
 **Curso:** Licenciatura em Computação  
 **Disciplina:** Programação II — 2026.2  
@@ -28,11 +27,11 @@ Desenvolver uma aplicação Java para cadastrar clientes e veículos, registrar 
 
 | Integrante | GitHub | Responsabilidades planejadas | Entregas efetivamente realizadas | Evidências (commits/PRs) |
 |---|---|---|---|---|
-| Nícolas Edward Alves de Almeida | @nicolasedward-a11y | Cadastro, validação e consulta de veículos, incluindo controle de disponibilidade — RF01/RF03. | [Preencher após implementação] | [Links para commits/PRs] |
-| Ana Karla de Lemos Silva | @karlalemos03 | Cadastro e identificação de clientes, com validação de identificadores e CPF duplicados — RF02. | [Preencher após implementação] | [Links para commits/PRs] |
-| Alexssandro Ferreira Bispo | @Alexssandro683 | Registro de locações, seleção de clientes e veículos, validação dos dias contratados e atualização da disponibilidade — RF04. | [Preencher após implementação] | [Links para commits/PRs] |
-| Andrisson Heitor Sousa de Melo | @Andrisson14 | Implementação das regras de cálculo para carros e motocicletas, utilizando interface, sobrescrita e polimorfismo — RF05. | [Preencher após implementação] | [Links para commits/PRs] |
-| Jair Vinicios da Silva Calado | @jaircalado | Devolução de veículos, encerramento de locações ativas e consulta dos registros de locação — RF06/RF07. | [Preencher após implementação] | [Links para commits/PRs] |
+| Nícolas Edward Alves de Almeida | @nicolasedward-a11y | Cadastro, validação e consulta de veículos, incluindo controle de disponibilidade — RF01/RF03. | Cadastro, busca e listagem de veículos integrados ao `SistemaLocacao`. | [PR #6](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/6) · [PR #13](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/13) |
+| Ana Karla de Lemos Silva | @karlalemos03 | Cadastro e identificação de clientes, com validação de identificadores e CPF duplicados — RF02. | Cadastro, busca e listagem de clientes integrados ao `SistemaLocacao`, com validação de CPF e prevenção de duplicidade. | [PR #4](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/4) · [PR #14](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/14) |
+| Alexssandro Ferreira Bispo | @Alexssandro683 | Registro de locações, seleção de clientes e veículos, validação dos dias contratados e atualização da disponibilidade — RF04. | Modelo `Locacao` e registro de locações integrados ao sistema, com validações de cliente, veículo disponível e dias contratados. | [PR #5](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/5) · [PR #12](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/12) |
+| Andrisson Heitor Sousa de Melo | @Andrisson14 | Implementação das regras de cálculo para carros e motocicletas, utilizando interface, sobrescrita e polimorfismo — RF05. | Interface de cálculo, regras de cálculo dos veículos e persistência JDBC para clientes, veículos e locações; acesso ao banco integrado ao sistema. | [PR #1](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/1) · [PR #7](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/7) · [PRs #8–#11](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pulls?q=is%3Apr+is%3Amerged+author%3AAndrisson14) |
+| Jair Vinicios da Silva Calado | @jaircalado | Devolução de veículos, encerramento de locações ativas e consulta dos registros de locação — RF06/RF07. | Devoluções, consultas e menu integrados à aplicação. | [PR #15](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/pull/15) |
 
 > **Responsabilidades compartilhadas:** todos os integrantes participarão das validações, tratamento de exceções, testes, documentação e integração do sistema. Cada responsável deverá implementar e verificar as regras de negócio relacionadas ao seu módulo.
 
@@ -77,7 +76,7 @@ Atualizar o status somente após implementar e verificar cada requisito.
 |---|---|
 | Versão do JDK | Azul Zulu JDK 25 LTS |
 | IDE | IntelliJ |
-| Organização de pacotes |  `locadora`: entidades, regras de negócio, exceção personalizada e acesso ao banco; `interfaceusuario`: inicialização e interação com o usuário pelo console. |
+| Organização de pacotes | `locadora`: entidades, regras de negócio, exceção personalizada e acesso ao banco; `interfaceusuario`: inicialização e interação com o usuário pelo console. |
 | Biblioteca ou gerenciador de dependências | Maven e driver JDBC do PostgreSQL  |
 | Banco de dados | PostgreSQL hospedado no Supabase, acessado por JDBC |
 | Interface gráfica (incerteza) | Não prevista inicialmente. Interação por menu no console. |

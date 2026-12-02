@@ -175,6 +175,7 @@ public class Menu {
                 return;
         }
 
+        System.out.println("Modelo válido: (ABC1234 ou ABC1D23)");
         System.out.print("Informe a placa do veículo: ");
         String placa = scan.nextLine().trim();
 

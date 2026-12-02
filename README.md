@@ -15,9 +15,11 @@
 | Entrega definitiva | **02/12/2026, até 23h59** | Código, documentação e tag `entrega-2026-12-02` |
 | Apresentação | **07/12/2026** | Demonstração, explicação técnica e arguição individual |
 
-**Link do repositório:** https://github.com/Alexssandro683/programacao-ii-locadora-grupo-05.git  
-**Commit da entrega (hash):** `[preencher após a entrega]`  
-**Tag da entrega:** `entrega-2026-12-02`
+**Link do repositório:** https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04
+
+**Commit da entrega (hash):** `fb76df58e1fb7d8f8dc5a68b39ff977e2e662c33`
+
+**Tag da entrega:** [entrega-2026-12-02](https://github.com/Alexssandro683/programacao-ii-locadora-grupo-04/tree/entrega-2026-12-02)
 
 ## 2. Objetivo
 

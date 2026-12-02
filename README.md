@@ -45,27 +45,27 @@ Desenvolver uma aplicação Java para cadastrar clientes e veículos, registrar 
 
 Atualizar o status somente após implementar e verificar cada requisito.
 
-- [ ] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
-- [ ] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
-- [ ] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
-- [ ] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
-- [ ] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
-- [ ] **RF06** — Devolução e liberação do veículo.
-- [ ] **RF07** — Consulta de locações com valor e situação.
+- [ x ] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
+- [ x ] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
+- [ x ] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
+- [ x ] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
+- [ x ] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
+- [ x ] **RF06** — Devolução e liberação do veículo.
+- [ x ] **RF07** — Consulta de locações com valor e situação.
 
 ### 4.1 Conceitos de POO a demonstrar
 
-- [ ] Classes, objetos, métodos e construtores.
-- [ ] Encapsulamento, validação de estado e uso pertinente de `this`.
-- [ ] Herança entre tipos de veículos.
-- [ ] Classe abstrata e método abstrato.
-- [ ] Sobrescrita e polimorfismo em operação efetiva.
+- [ x ] Classes, objetos, métodos e construtores.
+- [ x ] Encapsulamento, validação de estado e uso pertinente de `this`.
+- [ x ] Herança entre tipos de veículos.
+- [ x ] Classe abstrata e método abstrato.
+- [ x ] Sobrescrita e polimorfismo em operação efetiva.
 - [ ] Interface Java declarada com `interface` e implementada com `implements`.
-- [ ] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
+- [ x ] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
 
-## 5. Funcionalidades bônus (opcionais)
+## 5. Funcionalidades bônus 
 
-- [ ] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
+- [ x ] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
 - [ ] **Interface gráfica (+0,5)**: telas funcionais integradas a cadastro, consulta, locação e devolução.
 
 **Observação:** a interface Java exigida no código é diferente da interface gráfica bônus. Os bônus são independentes e a nota total é limitada a 10,0.
@@ -81,31 +81,53 @@ Atualizar o status somente após implementar e verificar cada requisito.
 | Banco de dados | PostgreSQL hospedado no Supabase, acessado por JDBC |
 | Interface gráfica (incerteza) | Não prevista inicialmente. Interação por menu no console. |
 
-Estrutura proposta (pode ser adaptada):
+Estrutura:
 
 ```text
 .
-├── README.md                        # apresentação, equipe e evidências
-├── CONTRIBUTING.md                  # padrão de commits e colaboração
-├── .gitignore                       # arquivos que não devem ser enviados
-├── .github/
-│   └── pull_request_template.md     # roteiro opcional de revisão
-├── src/                             # código Java implementado pelo grupo
-├── docs/
-│   ├── MODELAGEM.md                 # classes e relações
-│   └── CASOS_DE_TESTE.md            # verificações manuais
-└── database/                        # scripts somente se fizer o bônus JDBC
+src/
+└── main/
+    └── java/
+        ├── application/
+        │   ├── Main.java
+        │   └── Menu.java
+        └── model/
+            ├── Cliente.java
+            ├── ClienteBanco.java
+            ├── Locacao.java
+            ├── LocacaoBanco.java
+            ├── SistemaLocacao.java
+            ├── Veiculo.java
+            └── ...
 ```
 
 ## 7. Como compilar e executar
 
-**Pré-requisitos:** [versão do Java, dependências e eventuais configurações].
+**Pré-requisitos:** 
+- JDK 25
+-  IntelliJ IDEA com suporte ao Maven
+-  Acesso a um banco PostgreSQL local ou no Supabase
+-   Internet no primeiro carregamento, para baixar as dependências do Maven.
 
-**Passo 1:** [comando ou procedimento exato para compilar/importar na IDE].  
-**Passo 2:** [comando ou procedimento exato para executar].  
-**Passo 3:** [exemplo de uso com dados fictícios].
+**Passo 1:** Abrir o projeto
+1. Baixe e extraia o repositório ou faça o clone.
+2. No IntelliJ IDEA, abra a pasta que contém o arquivo `pom.xml`.
+3. Configure o JDK 25 e aguarde o Maven carregar as dependências.
+O IntelliJ pode usar o Maven integrado. Para executar comandos `mvn` no terminal, é necessário ter o Maven instalado.
 
-> Antes da entrega, substitua esta seção por instruções que outra pessoa consiga reproduzir. Não inclua senhas nem dados reais de clientes.
+**Passo 2:** Configurar o banco
+1. Em um banco de teste, execute o script `database/estrutura.sql`.
+2. Copie `config.properties.example` para `config.properties`, mantendo ambos na raiz do projeto.
+3. Preencha `config.properties` com os dados de conexão:
+   - db.url=jdbc:postgresql://aws-0-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require
+   - db.user=postgres.ixdhswhyrolqyplnbjhp
+   - db.password=SUA_SENHA_DO_BANCO
+   
+**Passo 3:** Executar
+1 - No IntelliJ IDEA, abra src/main/java/application/Main.java e execute o método main.
+2 - Clique no ícone ▶ ao lado do método main e escolha **Run 'Main.main()'**.
+3 - Use o menu exibido no console para escolher uma operação e informar os dados solicitados.
+
 
 ## 8. Casos de teste e limitações
 
@@ -123,8 +145,6 @@ docs(readme): registra responsabilidades e instrucoes de execucao
 refactor(calculo): separa regras de carros e motos
 test(locacao): adiciona verificacao de dias invalidos
 ```
-
-**Atenção:** a quantidade de commits não equivale, por si só, à contribuição. Serão examinadas a relevância das mudanças e a atribuição correta dos autores. Evitar reescrever o histórico de contribuições, especialmente após a entrega.
 
 ## 10. Versão final da avaliação
 

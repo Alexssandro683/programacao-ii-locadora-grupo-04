@@ -1,4 +1,5 @@
 package model;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -9,39 +10,38 @@ public class SistemaLocacao {
     private final VeiculoBanco veiculoBanco = new VeiculoBanco();
     private final LocacaoBanco locacaoBanco = new LocacaoBanco();
 
-    public Cliente cadastrarCliente(String nome, String cpf){
-
+    // Clientes: (Karla)
+    public Cliente cadastrarCliente(String nome, String cpf) {
         Cliente cliente = new Cliente(nome, cpf);
 
-        if (clienteBanco.buscarPorCpf(cliente.getCpf()) != null){
+        if (clienteBanco.buscarPorCpf(cliente.getCpf()) != null) {
             throw new RegraNegocioException("Já existe um cliente cadastrado com esse CPF.");
         }
-        clienteBanco.salvar(cliente);
 
+        clienteBanco.salvar(cliente);
         return cliente;
     }
 
-    public Cliente buscarClientePorCpf(String cpf){
-
-        if (cpf == null || cpf.isBlank()){
+    public Cliente buscarClientePorCpf(String cpf) {
+        if (cpf == null || cpf.isBlank()) {
             throw new RegraNegocioException("Informe o CPF.");
         }
 
         String cpfLimpo = cpf.replaceAll("[^0-9]", "");
 
-        if (cpfLimpo.length() != 11){
+        if (cpfLimpo.length() != 11) {
             throw new RegraNegocioException("O CPF deve possuir 11 números.");
         }
+
         return clienteBanco.buscarPorCpf(cpfLimpo);
     }
 
-    public List<Cliente> listarClientes(){
+    public List<Cliente> listarClientes() {
         return clienteBanco.listarTodos();
     }
 
-    // Cadastro de veículos
+    // Operações de veículos (Nicolas)
     public Veiculo cadastrarVeiculo(String tipo, String placa, String modelo, double diaria) {
-
         if (tipo == null || tipo.isBlank()) {
             throw new RegraNegocioException("Informe o tipo de veículo.");
         }
@@ -77,9 +77,7 @@ public class SistemaLocacao {
         return veiculo;
     }
 
-    // Buscar veículo por placa
     public Veiculo buscarVeiculoPorPlaca(String placa) {
-
         if (placa == null || placa.isBlank()) {
             throw new RegraNegocioException("Informe a placa.");
         }
@@ -89,10 +87,35 @@ public class SistemaLocacao {
         return veiculoBanco.buscarPorPlaca(placaLimpa);
     }
 
-    // Listar veículos
     public List<Veiculo> listarVeiculos() {
         return veiculoBanco.listarTodos();
     }
+
+    // Registro de locação (Alex)
+    public Locacao registrarLocacao(long idCliente, String placa, int dias) {
+        Cliente cliente = clienteBanco.buscarPorId(idCliente);
+
+        if (cliente == null) {
+            throw new RegraNegocioException("Cliente não encontrado.");
+        }
+
+        Veiculo veiculo = buscarVeiculoPorPlaca(placa);
+
+        if (veiculo == null) {
+            throw new RegraNegocioException("Veículo não encontrado.");
+        }
+
+        if (!veiculo.isDisponivel()) {
+            throw new RegraNegocioException("O veículo não está disponível.");
+        }
+
+        Locacao locacao = new Locacao(cliente, veiculo, dias);
+        locacaoBanco.salvar(locacao);
+
+        return locacao;
+    }
+
+    // Devoluções e consultas de locações (Jair)
 
     // Buscar locação por ID
     public Locacao buscarLocacaoPorId(long id) {

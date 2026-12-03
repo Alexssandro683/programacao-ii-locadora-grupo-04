@@ -78,10 +78,10 @@ Atualizar o status somente após implementar e verificar cada requisito.
 |---|---|
 | Versão do JDK | Azul Zulu JDK 25 LTS |
 | IDE | IntelliJ |
-| Organização de pacotes | `locadora`: entidades, regras de negócio, exceção personalizada e acesso ao banco; `interfaceusuario`: inicialização e interação com o usuário pelo console. |
+| Organização de pacotes | `model`: entidades, regras de negócio, exceções personalizadas e acesso ao banco; `application`: inicialização e interação com o usuário pelo console. |
 | Biblioteca ou gerenciador de dependências | Maven e driver JDBC do PostgreSQL  |
 | Banco de dados | PostgreSQL hospedado no Supabase, acessado por JDBC |
-| Interface gráfica (incerteza) | Não prevista inicialmente. Interação por menu no console. |
+| Interface gráfica | Menu no console, sem interface gráfica |
 
 Estrutura:
 
